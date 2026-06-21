@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bachata a La Seu d'Urgell — Xavi Jordana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --brown-dark: #2C1810;
+    --brown-mid: #5C3317;
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --beige-card: #EDE8DC;
+    --text-body: #3D2B1F;
+    --text-muted: #7A5C4A;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-body);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(44,24,16,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--brown-dark);
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    background: var(--brown-dark);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--brown-mid); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'B';
+    position: absolute;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 60vw;
+    color: rgba(44,24,16,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: transparent;
+    border: 1.5px solid var(--brown-mid);
+    color: var(--brown-mid);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 999px;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--brown-dark);
+    margin-bottom: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-primary {
+    background: var(--brown-dark);
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--brown-mid); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--brown-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--brown-dark);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--brown-dark); color: var(--cream); }
+
+  .hero-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.95;
+    color: var(--brown-dark);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(44,24,16,0.12);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* COM FUNCIONA */
+  .como-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .como-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .como-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    color: rgba(44,24,16,0.15);
+    line-height: 1;
+  }
+
+  .como-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--brown-dark);
+  }
+
+  .como-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* NIVELLS */
+  .nivells-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .nivell-card {
+    background: var(--beige-card);
+    border-radius: 1rem;
+    padding: 2rem;
+    position: relative;
+    border: 1.5px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .nivell-card.featured {
+    border-color: var(--brown-mid);
+  }
+
+  .nivell-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .nivell-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.2rem;
+    color: var(--brown-dark);
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+  }
+
+  .nivell-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .nivell-hora {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--brown-dark);
+  }
+
+  .nivell-hora::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+  }
+
+  /* INFO BOXES */
+  .info-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .info-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--beige-card);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  .info-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+  }
+
+  .info-value {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--brown-dark);
+  }
+
+  /* TARIFES */
+  .tarifes-list {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tarifa-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    background: var(--beige-card);
+    border-radius: 0.75rem;
+    border: 1.5px solid transparent;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .tarifa-row.featured {
+    border-color: var(--brown-dark);
+    background: var(--white);
+  }
+
+  .tarifa-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  .tarifa-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--brown-dark);
+  }
+
+  .tarifa-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .tarifa-price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.5rem;
+    color: var(--brown-dark);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .tarifa-unit {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* TESTIMONIS */
+  .testimonis-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimoni-card {
+    background: var(--brown-dark);
+    color: var(--cream);
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+  }
+
+  .testimoni-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimoni-author {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(245,240,232,0.65);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .testimoni-placeholder {
+    background: var(--beige-card);
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+    border: 1.5px dashed rgba(44,24,16,0.2);
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+
+  /* PROFESSOR */
+  .professor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .professor-layout { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .professor-photo {
+    background: var(--beige-card);
+    border-radius: 1rem;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: rgba(44,24,16,0.15);
+  }
+
+  /* CIERRE */
+  .cierre {
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 8rem 2rem;
+    text-align: center;
+  }
+
+  .cierre-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cierre h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+  }
+
+  .cierre-body {
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+
+  .cierre-callout {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.9);
+    margin-bottom: 3rem;
+    font-style: italic;
+  }
+
+  .cierre .btn-primary {
+    background: var(--cream);
+    color: var(--brown-dark);
+    font-size: 0.9rem;
+    padding: 1.2rem 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .cierre .btn-primary:hover { background: var(--beige-card); }
+
+  .cierre-urgency {
+    font-size: 0.8rem;
+    color: var(--red);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .cierre-confirm {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--cream);
+    border-top: 1px solid rgba(44,24,16,0.1);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--brown-dark);
+  }
+
+  .footer-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">XAVI JORDANA</a>
+  <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Xavi%2C%20vull%20reservar%20la%20primera%20classe%20de%20bachata" class="nav-cta" target="_blank">Reserva la teva plaça</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Curs 2026 · 2027 — Tots els dilluns</div>
+  <h1>Aprèn a ballar bachata a La Seu d'Urgell</h1>
+  <p class="hero-sub">41 classes d'octubre a juny. Tres nivells. No cal venir amb parella. No cal tenir experiència prèvia.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Xavi%2C%20vull%20reservar%20la%20primera%20classe%20de%20bachata" class="btn-primary" target="_blank">Escriu-nos per WhatsApp ↗</a>
+    <a href="#tarifes" class="btn-secondary">Veure tarifes</a>
+  </div>
+  <p class="hero-note">Primera classe de prova — 15 € · Si t'apuntes, es descompten de la primera quota</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- COM FUNCIONA -->
+<section id="com-funciona">
+  <div class="section-label">Com funciona</div>
+  <h2 class="section-title">Senzill des del primer dia</h2>
+  <p class="section-subtitle">Durant el curs organitzem sopars, tallers i socials perquè la connexió no s'acabi quan s'acaba la classe.</p>
+  <div class="como-grid">
+    <div class="como-item">
+      <div class="como-num">01</div>
+      <div class="como-title">Tries el teu nivell</div>
+      <div class="como-desc">Nivell 0, 1 o 2 segons la teva experiència. Si tens dubtes, t'ajudem a decidir.</div>
+    </div>
+    <div class="como-item">
+      <div class="como-num">02</div>
+      <div class="como-title">Véns sol o en parella</div>
+      <div class="como-desc">A classe es canvia de parella constantment. Millores més i coneixes gent.</div>
+    </div>
+    <div class="como-item">
+      <div class="como-num">03</div>
+      <div class="como-title">Pagues com et va millor</div>
+      <div class="como-desc">Trimestral, mensual o bo de sessions. Tu tries l'opció que s'adapta a la teva agenda.</div>
+    </div>
+    <div class="como-item">
+      <div class="como-num">04</div>
+      <div class="como-title">Creixem junts</div>
+      <div class="como-desc">Els millors del Nivell 0 pugen al Nivell 1. Els del Nivell 1, al Nivell 2.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NIVELLS -->
+<section id="nivells">
+  <div class="section-label">Nivells</div>
+  <h2 class="section-title">Tres nivells adaptats a tu</h2>
+  <p class="section-subtitle">Comencem des de zero absolut i arribem fins a un nivell avançat. Cada grup té el seu ritme i els seus reptes.</p>
+
+  <div class="nivells-grid">
+    <div class="nivell-card">
+      <div class="nivell-tag">Nivell 0</div>
+      <div class="nivell-name">Iniciació</div>
+      <div class="nivell-desc">Comences des de zero. Sense experiència prèvia. Sense parella necessària. Aprendrem els fonaments, el ritme i la connexió bàsica.</div>
+      <div class="nivell-hora">19:30 – 20:30 h</div>
+    </div>
+    <div class="nivell-card featured">
+      <div class="nivell-tag">Nivell 1</div>
+      <div class="nivell-name">Intermedi</div>
+      <div class="nivell-desc">Ja tens una mica de base. Consolides la tècnica, afegim complexitat i treballem la musicalitat.</div>
+      <div class="nivell-hora">21:30 – 22:30 h</div>
+    </div>
+    <div class="nivell-card">
+      <div class="nivell-tag">Nivell 2</div>
+      <div class="nivell-name">Avançat</div>
+      <div class="nivell-desc">Els més avançats. Sensorialitat, musicalitat i figures complexes. Es requereix haver consolidat el Nivell 1.</div>
+      <div class="nivell-hora">20:30 – 21:30 h</div>
+    </div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-box">
+      <div class="info-icon">📅</div>
+      <div>
+        <div class="info-label">Inici</div>
+        <div class="info-value">7 de setembre de 2026</div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">On</div>
+        <div class="info-value">Edifici Escorxador, La Seu d'Urgell</div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-icon">🚗</div>
+      <div>
+        <div class="info-label">Aparcament</div>
+        <div class="info-value">Gratuït al recinte</div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-icon">🔄</div>
+      <div>
+        <div class="info-label">Sessions</div>
+        <div class="info-value">41 dilluns, setembre – juny</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TARIFES -->
+<section id="tarifes">
+  <div class="section-label">Tarifes</div>
+  <h2 class="section-title">Tria com vols pagar</h2>
+
+  <div class="tarifes-list">
+    <div class="tarifa-row featured">
+      <div>
+        <div class="tarifa-badge">★ Recomanada</div>
+        <div class="tarifa-name">Quota trimestral</div>
+        <div class="tarifa-desc">Tres mesos d'accés il·limitat. Pagues un cop i t'oblides.</div>
+      </div>
+      <div style="text-align:right">
+        <div class="tarifa-price">90 €</div>
+        <div class="tarifa-unit">/ trimestre</div>
+      </div>
+    </div>
+
+    <div class="tarifa-row">
+      <div>
+        <div class="tarifa-name">Quota mensual</div>
+        <div class="tarifa-desc">Accés il·limitat a totes les classes del mes.</div>
+      </div>
+      <div style="text-align:right">
+        <div class="tarifa-price">35 €</div>
+        <div class="tarifa-unit">/ mes</div>
+      </div>
+    </div>
+
+    <div class="tarifa-row">
+      <div>
+        <div class="tarifa-name">Bo de 10 sessions</div>
+        <div class="tarifa-desc">Per a agendes irregulars. Gastes sessió a sessió.</div>
+      </div>
+      <div style="text-align:right">
+        <div class="tarifa-price">110 €</div>
+        <div class="tarifa-unit">11 € / sessió</div>
+      </div>
+    </div>
+
+    <div class="tarifa-row">
+      <div>
+        <div class="tarifa-name">Classe puntual</div>
+        <div class="tarifa-desc">Sense compromís. Vine quan vulguis.</div>
+      </div>
+      <div style="text-align:right">
+        <div class="tarifa-price">15 €</div>
+        <div class="tarifa-unit">/ classe</div>
+      </div>
+    </div>
+
+    <div class="tarifa-row">
+      <div>
+        <div class="tarifa-name">Primera classe de prova</div>
+        <div class="tarifa-desc">Vine a viure-ho. Si t'apuntes, aquests 15 € es descompten de la primera quota.</div>
+      </div>
+      <div style="text-align:right">
+        <div class="tarifa-price">15 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIS -->
+<section id="testimonis">
+  <div class="section-label">Testimonis</div>
+  <h2 class="section-title">El que diuen els alumnes</h2>
+  <p class="section-subtitle">La millor garantia és la veu de qui ja balla amb nosaltres.</p>
+
+  <div class="testimonis-grid">
+    <div class="testimoni-card">
+      <div class="testimoni-text">«Mai havia ballat a la meva vida. Al cap de tres mesos ja ballava en socials i havia fet 20 amistats noves. Els dilluns s'han convertit en el millor dia de la setmana.»</div>
+      <div class="testimoni-author">— Exemple d'alumne, Nivell 0 → 1</div>
+    </div>
+    <div class="testimoni-placeholder">[ Testimoni real 2 — pendent. Demana als teus alumnes: "Explica'm com eres abans de venir i com et sents ara." ]</div>
+    <div class="testimoni-placeholder">[ Testimoni real 3 — pendent ]</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROFESSOR -->
+<section id="professor">
+  <div class="professor-layout">
+    <div class="professor-photo">[ foto ]</div>
+    <div>
+      <div class="section-label">El teu professor</div>
+      <h2 class="section-title">Xavi Jordana</h2>
+      <p class="section-subtitle">No soc un professor que et mira des de lluny.</p>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+        Soc llicenciat en Ciències de l'Activitat Física i de l'Esport i porto anys ensenyant bachata a La Seu d'Urgell. Vaig descobrir el ball com un espai per connectar, per sortir de la rutina i per construir una comunitat real. Avui, la meva missió és que els dilluns siguin el teu millor dia de la setmana.
+      </p>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">
+        Organitzo socials, dinars de ball i esdeveniments perquè la connexió no s'acabi quan s'acaba la classe. Aquí entres buscant aprendre i surts rodejat d'una comunitat activa.
+      </p>
+      <a href="https://www.instagram.com/_xavijordana_" class="btn-secondary" target="_blank">@_xavijordana_ a Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<div class="cierre">
+  <div class="cierre-inner">
+    <h2>Els dilluns poden ser diferents. Depèn de tu.</h2>
+    <p class="cierre-body">Pots continuar arribant a casa, obrint el mòbil i anant a dormir.</p>
+    <p class="cierre-body">O pots fer una cosa diferent aquest setembre.</p>
+    <p class="cierre-body">No cal que siguis ballador. No cal que vinguis amb parella. No cal que tinguis experiència.</p>
+    <p class="cierre-callout">Només cal que facis clic i reservis la teva primera classe.</p>
+    <br>
+    <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Xavi%2C%20vull%20reservar%20la%20primera%20classe%20de%20bachata" class="btn-primary" target="_blank">Escriu-nos per WhatsApp i reserva la teva plaça ↗</a>
+    <br><br>
+    <div class="cierre-urgency">⚠ Queden places limitades per al setembre 2026</div>
+    <div class="cierre-confirm">Un cop confirmada la reserva, t'afegirem al grup i et donarem tota la informació necessària.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">XAVI JORDANA</div>
+  <div class="footer-text">Edifici Escorxador · La Seu d'Urgell · Tots els dilluns</div>
+  <div class="footer-text">© 2026</div>
+</footer>
+
+</body>
+</html>
